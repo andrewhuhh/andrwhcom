@@ -6,7 +6,7 @@ Andrew Huang's portfolio: one static page of hand-written HTML, CSS and JavaScri
 site/                          everything that gets published
   index.html                   content, links and head metadata
   assets/css/style.css         styling and animations
-  assets/js/main.js            theme toggle and scroll effects
+  assets/js/main.js            theme toggle, scroll effects, booking popup
   assets/images/               optimized images, favicon, Open Graph image
   assets/fonts/                Satoshi and its license
 originals/                     full resolution source PNGs (not published)

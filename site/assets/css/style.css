@@ -407,6 +407,127 @@ a.card img {
   pointer-events: none;
 }
 
+.booking {
+  width: min(100% - 32px, 560px);
+  height: min(100% - 32px, 780px);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(20px) scale(0.97);
+  transition: opacity 0.3s var(--ease-out), transform 0.5s var(--spring-soft), overlay 0.5s allow-discrete, display 0.5s allow-discrete;
+}
+
+.booking[open] {
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+  transform: none;
+}
+
+.booking::backdrop {
+  background: rgba(0, 0, 0, 0);
+  -webkit-backdrop-filter: blur(0);
+  backdrop-filter: blur(0);
+  transition: background 0.3s var(--ease-out), backdrop-filter 0.3s var(--ease-out), overlay 0.5s allow-discrete, display 0.5s allow-discrete;
+}
+
+.booking[open]::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+@starting-style {
+  .booking[open] {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+
+  .booking[open]::backdrop {
+    background: rgba(0, 0, 0, 0);
+    -webkit-backdrop-filter: blur(0);
+    backdrop-filter: blur(0);
+  }
+}
+
+html:has(.booking[open]) {
+  overflow: hidden;
+}
+
+.booking-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 8px 8px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.booking-close {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition: color 0.64s var(--spring-snappy);
+}
+
+.booking-close:hover {
+  color: var(--accent);
+}
+
+.booking-close svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  transition: transform 0.4s var(--spring-soft);
+}
+
+.booking-close:hover svg {
+  transform: rotate(90deg);
+}
+
+.booking-body {
+  position: relative;
+  flex: 1;
+  background: #fff;
+}
+
+.booking-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #121212;
+  font-size: 14px;
+  opacity: 0.5;
+}
+
+.booking-body iframe {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out);
+}
+
+.booking-body iframe.is-loaded {
+  opacity: 1;
+}
+
 .ticker {
   position: absolute;
   top: 2px;
@@ -494,7 +615,9 @@ a.card img {
   }
 
   .js .tilt,
-  .js .pop.is-visible {
+  .js .pop.is-visible,
+  .booking,
+  .booking::backdrop {
     transition: none;
   }
 }
